@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">GTS2 AutoPilot</string>
+    <string name="accessibility_service_name">GTS2 AutoPilot Kontrol Servisi</string>
+    <string name="accessibility_service_description">Kullanıcının başlattığı oyun içi dokunma testlerini gerçekleştirir. Otomatik sürüş henüz etkin değildir.</string>
+</resources>
