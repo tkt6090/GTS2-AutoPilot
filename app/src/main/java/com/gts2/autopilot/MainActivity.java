@@ -69,12 +69,19 @@ public class MainActivity extends Activity {
         layout.addView(testTap);
 
         Button driveTest = new Button(this);
-        driveTest.setText("DÜZ GAZ TESTİNİ BAŞLAT");
+        driveTest.setText("OYUNA GEÇ — 5 SN SONRA GAZ TESTİ");
         driveTest.setOnClickListener(v -> {
-            boolean started = AutoPilotAccessibilityService.startStraightTest();
-            Toast.makeText(this, started
-                    ? "Gaz testi başladı. Durdurmak için ACİL DURDUR'a bas."
-                    : "Önce erişilebilirlik servisini etkinleştir.", Toast.LENGTH_LONG).show();
+            try {
+                int x = Integer.parseInt(xPercent.getText().toString().trim());
+                int y = Integer.parseInt(yPercent.getText().toString().trim());
+                if (x < 0 || x > 100 || y < 0 || y > 100) throw new NumberFormatException();
+                boolean started = AutoPilotAccessibilityService.startStraightTest(x, y);
+                Toast.makeText(this, started
+                        ? "5 saniye içinde oyuna geç. Gaz testi başlayacak; durdurmak için ACİL DURDUR'a bas."
+                        : "Önce erişilebilirlik servisini etkinleştir.", Toast.LENGTH_LONG).show();
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "X ve Y değerleri 0 ile 100 arasında olmalı", Toast.LENGTH_LONG).show();
+            }
         });
         layout.addView(driveTest);
 
