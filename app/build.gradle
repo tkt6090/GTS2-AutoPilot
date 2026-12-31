@@ -9,11 +9,11 @@ android {
     defaultConfig {
         // New package ID lets this build install alongside the older app,
         // whose signing key was generated on a previous GitHub runner.
-        applicationId 'com.gts2.autopilot.v2'
+        applicationId 'com.gts2.autopilot.v3'
         minSdk 26
         targetSdk 28
-        versionCode 8
-        versionName '0.2.0'
+        versionCode 9
+        versionName '0.2.1'
     }
 
     compileOptions {
