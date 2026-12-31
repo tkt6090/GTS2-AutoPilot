@@ -32,21 +32,48 @@ public class AutoPilotAccessibilityService extends AccessibilityService {
         return instance.get() != null;
     }
 
-    // Sends one deliberate tap at a percentage of the current display dimensions.
     public static boolean tapAtPercent(int xPercent, int yPercent) {
         AutoPilotAccessibilityService service = instance.get();
         if (service == null || xPercent < 0 || xPercent > 100 || yPercent < 0 || yPercent > 100) {
             return false;
         }
-        DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+        return service.dispatchAtPercent(xPercent, yPercent, 100, null);
+    }
+
+    // A short, repeatable gas hold. Emergency stop takes effect after the current
+    // 500 ms stroke completes, avoiding an uninterruptible long press.
+    public static boolean startStraightTest() {
+        AutoPilotAccessibilityService service = instance.get();
+        if (service == null) return false;
+        automationEnabled = true;
+        service.dispatchGasHold();
+        return true;
+    }
+
+    private void dispatchGasHold() {
+        if (!automationEnabled) return;
+        boolean accepted = dispatchAtPercent(94, 82, 500, new GestureResultCallback() {
+            @Override public void onCompleted(GestureDescription gestureDescription) {
+                if (automationEnabled) dispatchGasHold();
+            }
+            @Override public void onCancelled(GestureDescription gestureDescription) {
+                automationEnabled = false;
+            }
+        });
+        if (!accepted) automationEnabled = false;
+    }
+
+    private boolean dispatchAtPercent(int xPercent, int yPercent, long duration,
+                                      GestureResultCallback callback) {
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
         float x = metrics.widthPixels * (xPercent / 100f);
         float y = metrics.heightPixels * (yPercent / 100f);
         Path path = new Path();
         path.moveTo(x, y);
-        GestureDescription.StrokeDescription stroke =
-                new GestureDescription.StrokeDescription(path, 0, 100);
-        GestureDescription gesture = new GestureDescription.Builder().addStroke(stroke).build();
-        return service.dispatchGesture(gesture, null, null);
+        GestureDescription gesture = new GestureDescription.Builder()
+                .addStroke(new GestureDescription.StrokeDescription(path, 0, duration))
+                .build();
+        return dispatchGesture(gesture, callback, null);
     }
 
     public static void stopAutomation() {
