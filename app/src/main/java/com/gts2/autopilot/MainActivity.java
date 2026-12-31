@@ -3,6 +3,7 @@ package com.gts2.autopilot;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.content.SharedPreferences;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.widget.Button;
@@ -52,14 +53,14 @@ public class MainActivity extends Activity {
         xPercent.setSingleLine(true);
         xPercent.setInputType(2);
         xPercent.setHint("X yüzdesi (0-100), ör. 50");
-        xPercent.setText("50");
+        xPercent.setText(getPreferences(MODE_PRIVATE).getString("x_percent", "50"));
         layout.addView(xPercent);
 
         yPercent = new EditText(this);
         yPercent.setSingleLine(true);
         yPercent.setInputType(2);
         yPercent.setHint("Y yüzdesi (0-100), ör. 50");
-        yPercent.setText("50");
+        yPercent.setText(getPreferences(MODE_PRIVATE).getString("y_percent", "50"));
         layout.addView(yPercent);
 
         Button testTap = new Button(this);
@@ -92,6 +93,19 @@ public class MainActivity extends Activity {
         layout.addView(stop);
 
         setContentView(layout);
+    }
+
+    @Override protected void onPause() {
+        saveCoordinates();
+        super.onPause();
+    }
+
+    private void saveCoordinates() {
+        if (xPercent == null || yPercent == null) return;
+        getPreferences(MODE_PRIVATE).edit()
+                .putString("x_percent", xPercent.getText().toString().trim())
+                .putString("y_percent", yPercent.getText().toString().trim())
+                .apply();
     }
 
     @Override protected void onResume() {
