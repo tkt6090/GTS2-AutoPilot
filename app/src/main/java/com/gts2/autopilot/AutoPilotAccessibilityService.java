@@ -48,7 +48,7 @@ public class AutoPilotAccessibilityService extends AccessibilityService {
         shortcut = new TextView(this);
         shortcut.setText("AP");
         shortcut.setTextColor(Color.WHITE);
-        shortcut.setTextSize(16);
+        shortcut.setTextSize(13);
         shortcut.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         shortcut.setGravity(Gravity.CENTER);
         shortcut.setBackgroundColor(Color.rgb(25, 105, 190));
@@ -72,15 +72,15 @@ public class AutoPilotAccessibilityService extends AccessibilityService {
             startActivity(intent);
             return true;
         });
-        int size = (int) (52 * getResources().getDisplayMetrics().density);
+        int size = (int) (40 * getResources().getDisplayMetrics().density);
         shortcutParams = new WindowManager.LayoutParams(size, size,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                         | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT);
-        shortcutParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
+        shortcutParams.gravity = Gravity.TOP | Gravity.RIGHT;
         shortcutParams.x = (int) (8 * getResources().getDisplayMetrics().density);
-        shortcutParams.y = 0;
+        shortcutParams.y = (int) (72 * getResources().getDisplayMetrics().density);
         try { windowManager.addView(shortcut, shortcutParams); }
         catch (Exception e) { shortcut = null; }
     }
