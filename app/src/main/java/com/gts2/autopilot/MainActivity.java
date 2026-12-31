@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
         layout.addView(title);
 
         TextView info = new TextView(this);
-        info.setText("\nİlk kontrol sürümü: erişilebilirlik servisini doğrular ve seçtiğin ekrana tek dokunuş gönderir. Otomatik sürüş henüz etkin değildir.\n");
+        info.setText("\nİlk sürüm: servis kontrolü, tek dokunuş ve kısa gaz basılı tutma testi. Bu henüz kendi kendine yol takibi veya direksiyon kontrolü değildir.\n");
         info.setTextSize(16);
         layout.addView(info);
 
@@ -66,6 +66,16 @@ public class MainActivity extends Activity {
         testTap.setText("Seçilen noktaya tek dokunuş gönder");
         testTap.setOnClickListener(v -> sendTestTap());
         layout.addView(testTap);
+
+        Button driveTest = new Button(this);
+        driveTest.setText("DÜZ GAZ TESTİNİ BAŞLAT");
+        driveTest.setOnClickListener(v -> {
+            boolean started = AutoPilotAccessibilityService.startStraightTest();
+            Toast.makeText(this, started
+                    ? "Gaz testi başladı. Durdurmak için ACİL DURDUR'a bas."
+                    : "Önce erişilebilirlik servisini etkinleştir.", Toast.LENGTH_LONG).show();
+        });
+        layout.addView(driveTest);
 
         Button check = new Button(this);
         check.setText("Servis durumunu yenile");
